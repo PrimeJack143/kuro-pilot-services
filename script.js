@@ -127,7 +127,7 @@ function render() {
         const sum = all.some(quote) ? "Ask for price" : money(all.reduce((t, x) => t + x.p, 0), all.reduce((t, x) => t + x.u, 0));
         return `<details class="card panel"${find ? " open" : ""}><summary class="cover" style="--img:url('${IMG[i % IMG.length]}')"><h2>${g}</h2><span>Tap to open</span></summary><div class="items">${list.map(card).join("")}</div><div class="card bundle"><h3>${g} bundle, all areas</h3><b>${sum}</b> <button class="pill" data-bundle="${all.map(x => x.id)}">Add bundle +</button></div></details>`;
       }
-      return `<div class="card panel" id="g${i}"><div class="cover" style="--img:url('${IMG[(Object.keys(DATA).indexOf(cat) + i) % IMG.length]}')"><h2>${g}</h2><span>${list.length} items</span></div><div class="items${cat === "Miscellaneous" ? " row" : ""}">${list.map(card).join("")}</div></div>`;
+      return `<div class="card panel" id="g${i}"><div class="cover" style="--img:url('${IMG[(Object.keys(DATA).indexOf(cat) + i) % IMG.length]}')"><h2>${g}</h2><span>${list.length} items</span></div>${cat === "Miscellaneous" ? `<input class="gsearch" type="search" placeholder="Search ${g}" aria-label="Search ${g}">` : ""}<div class="items${cat === "Miscellaneous" ? " row" : ""}">${list.map(card).join("")}</div></div>`;
     }).join("") + (names.length ? "" : "<p>No match. Try a shorter word.</p>");
   const q = $("q").value.trim().toLowerCase();
   $("found").innerHTML = q ? ALL.filter(s => !s.hidden && `${s.cat} ${s.group} ${s.n} ${s.note || ""}`.toLowerCase().includes(q)).map(found).join("") || "<p>No match. Try a shorter word.</p>" : "";
@@ -239,4 +239,11 @@ addEventListener("click", e => {
 });
 addEventListener("change", e => {
   if (e.target.matches("select.rank")) e.target.closest(".item").querySelector("b").textContent = price(ALL[e.target.value]);
+});
+addEventListener("input", e => {
+  if (!e.target.matches(".gsearch")) return;
+  const word = e.target.value.trim().toLowerCase();
+  const row = e.target.nextElementSibling;
+  row.querySelectorAll(".item").forEach(c => c.hidden = !c.querySelector("h3").textContent.toLowerCase().includes(word));
+  row.scrollLeft = 0;
 });
