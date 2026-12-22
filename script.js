@@ -1,4 +1,4 @@
-const rows = s => s.split(";").map(r => r.split("|")).map(([n, p, u, note]) => ({ n, p: +p, u: u ? +u : null, note }));
+const rows = s => s.split(";").map(r => r.split("|")).map(([n, p, u, note]) => ({ n, p: p ? +p : null, u: u ? +u : null, note }));
 const DATA = {
   Maintenance: ["", {
     Daily: rows("Commissions|15|0.5;Resin burn|15|0.5;Commissions + resin burn|25|1"),
@@ -16,8 +16,17 @@ const DATA = {
     "Imaginarium Theater": rows("Act 1 to 6|25|0.5|Per act;Act 7 and 8|35|0.5|Per act;Act 9 and 10|40|1|Per act;Arcana|40|1|Per act"),
     "Stygian Onslaught": rows("Normal to Hard|95|3|Per difficulty;Normal to Hard set|280|5;Menacing to Fearless|190|4|Per difficulty;Menacing to Fearless set|350|6.5;Dire difficulty|300|5.5")
   }],
-  Exploration: ["Prices are coming soon, so ask for a quote.", {
-    Regions: ["Mondstadt", "Liyue", "Inazuma", "Sumeru", "Natlan", "Snezhnaya"].map(n => ({ n, ask: true }))
+  Exploration: ["", {
+    Regions: rows("Mondstadt;Liyue;Inazuma;Sumeru;Natlan;Snezhnaya")
+  }],
+  "Material Farming": ["", {
+    Materials: rows("Local specialties;Enemy drops;Ores and wood;Boss drops;Fishing")
+  }],
+  "Pull Farming": ["", {
+    Pulls: rows("Per pull")
+  }],
+  Quests: ["", {
+    Quests: rows("Archon quest;Story quest;World quest;Hangout event")
   }]
 };
 const ALL = Object.entries(DATA).flatMap(([cat, [, g]]) =>
@@ -26,10 +35,10 @@ ALL.forEach((s, i) => s.id = i);
 
 const $ = id => document.getElementById(id);
 let cur = "php", cat = "Maintenance", cart = [], timer;
-try { cart = JSON.parse(localStorage.getItem("kuro-cart-2") || "[]").filter(i => ALL[i]); } catch {}
+try { cart = JSON.parse(localStorage.getItem("kuro-cart-3") || "[]").filter(i => ALL[i]); } catch {}
 
 const money = (p, u) => cur === "php" ? "₱" + p : "$" + u;
-const quote = s => s.ask || (cur === "usd" && s.u === null);
+const quote = s => (cur === "php" ? s.p : s.u) === null;
 const price = s => quote(s) ? "Ask for price" : money(s.p, s.u);
 const IMG = [
   "https://images6.alphacoders.com/117/thumb-1920-1173817.jpg",
@@ -46,7 +55,7 @@ const card = s => {
   const parts = (s.note && s.note.startsWith("Commissions") ? s.note : s.n).split(/, | \+ | and /);
   const inside = s.cat === "Maintenance" && parts.length > 1
     ? `<details><summary>What’s included?</summary><ul>${parts.map(p => `<li>${p}</li>`).join("")}</ul></details>` : "";
-  return `<div class="card item"><h3>${s.n}</h3><small>${s.note || ""}</small><b>${price(s)}</b><input type="number" min="1" max="30" value="1" aria-label="Quantity of ${s.n}"><button class="pill" data-add="${s.id}">+ Add</button>${inside}</div>`;
+  return `<div class="card item"><h3>${s.n}</h3><small>${s.note || ""}</small><b>${price(s)}</b><input type="number" min="1" max="200" value="1" aria-label="Quantity of ${s.n}"><button class="pill" data-add="${s.id}">+ Add</button>${inside}</div>`;
 };
 const found = s => card({ ...s, note: `${s.cat}, ${s.group}${s.note ? ". " + s.note : ""}` });
 
@@ -81,6 +90,8 @@ const total = () => {
   return money(paid.reduce((t, s) => t + s.p, 0), paid.reduce((t, s) => t + s.u, 0)) + (rest ? ` + ${rest} to be quoted` : "");
 };
 
+const count = id => cart.filter(i => i === id).length;
+
 function renderCart() {
   $("count").textContent = cart.length;
   $("copy").textContent = "Copy order";
@@ -89,9 +100,9 @@ function renderCart() {
   $("extras").hidden = !cart.length;
   $("copy").disabled = !$("agree").checked;
   $("items").innerHTML = cart.length
-    ? cart.map((id, i) => `<div class="card line"><span>${ALL[id].n}<small>${ALL[id].cat}, ${ALL[id].group}</small></span><b>${price(ALL[id])}</b><button class="pill" data-del="${i}">Remove</button></div>`).join("") + `<h3>Estimated total: ${total()}</h3>`
+    ? [...new Set(cart)].map(id => `<div class="card line"><span>${ALL[id].n} × ${count(id)}<small>${ALL[id].cat}, ${ALL[id].group}</small></span><b>${price(ALL[id])}</b><button class="pill" data-del="${id}">Remove</button></div>`).join("") + `<h3>Estimated total: ${total()}</h3>`
     : `<p class="card">Your cart is empty. Pick a service first.</p>`;
-  try { localStorage.setItem("kuro-cart-2", JSON.stringify(cart)); } catch {}
+  try { localStorage.setItem("kuro-cart-3", JSON.stringify(cart)); } catch {}
 }
 
 function toast(msg) {
@@ -116,12 +127,12 @@ addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
   if (b.dataset.add !== undefined) {
-    const qty = Math.min(30, Math.max(1, Math.floor(+b.closest(".item").querySelector("input").value) || 1));
+    const qty = Math.min(200, Math.max(1, Math.floor(+b.closest(".item").querySelector("input").value) || 1));
     cart.push(...Array(qty).fill(+b.dataset.add));
     toast(`${qty} × ${ALL[b.dataset.add].n} added to cart`);
     renderCart();
   } else if (b.dataset.del !== undefined) {
-    cart.splice(+b.dataset.del, 1);
+    cart = cart.filter(id => id !== +b.dataset.del);
     renderCart();
   }
 });
@@ -138,7 +149,7 @@ $("q2").oninput = render;
 $("find").onclick = () => setTimeout(() => $("q").focus(), 100);
 $("copy").onclick = async () => {
   const text = "Hi Kuro! I would like to order:\n" +
-    cart.map(i => `- ${ALL[i].cat}, ${ALL[i].group}: ${ALL[i].n} (${price(ALL[i])})`).join("\n") +
+    [...new Set(cart)].map(i => `- ${ALL[i].cat}, ${ALL[i].group}: ${ALL[i].n} × ${count(i)} (${price(ALL[i])} each)`).join("\n") +
     `\nEstimated total: ${total()}` +
     ($("notes").value.trim() ? `\nNotes: ${$("notes").value.trim()}` : "");
   try {
@@ -154,3 +165,17 @@ $("agree").onchange = renderCart;
 $("clear").onclick = () => { cart = []; renderCart(); };
 addEventListener("hashchange", route);
 route();
+
+const VOUCHES = { Facebook: [], Discord: [], Instagram: [] };
+$("vouches").innerHTML = Object.entries(VOUCHES).map(([name, list]) =>
+  `<div class="card vouch"><h3><i class="fa-brands fa-${name.toLowerCase()}" aria-hidden="true"></i> ${name}</h3>${list.length
+    ? `<img src="${list[0]}" alt="${name} vouch"><button class="pill" data-slide="${name}" data-step="-1" aria-label="Previous">‹</button> <button class="pill" data-slide="${name}" data-step="1" aria-label="Next">›</button>`
+    : "<p>Vouches coming soon.</p>"}</div>`).join("");
+const at = {};
+$("vouches").onclick = e => {
+  const b = e.target.closest("[data-slide]");
+  if (!b) return;
+  const name = b.dataset.slide, list = VOUCHES[name];
+  at[name] = ((at[name] || 0) + +b.dataset.step + list.length) % list.length;
+  b.parentElement.querySelector("img").src = list[at[name]];
+};
