@@ -96,3 +96,6 @@ body,h1,h2,h3,.pill,nav .brand,input,textarea,select,button{font-family:"Sansita
 summary.cover{cursor:pointer;list-style:none}
 .bundle{margin-top:14px;text-align:center}
 .item img{width:64px;height:64px;flex:none}
+.items.row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:12px}
+.items.row .item{flex:0 0 180px}
+.rank{font:inherit;font-size:14px;width:100%;border:2px solid var(--sky);border-radius:10px}
