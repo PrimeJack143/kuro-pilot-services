@@ -89,3 +89,4 @@ body,h1,h2,h3,.pill,nav .brand,input,textarea,select,button{font-family:"Sansita
 .big .card:last-child:nth-child(odd){grid-column:1/-1}
 @media (max-width:700px){.big{grid-template-columns:1fr}}
 .note{text-align:center;opacity:.8}
+.pull input[type=range]{width:100%}
