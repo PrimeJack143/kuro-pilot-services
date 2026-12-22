@@ -48,13 +48,15 @@ const DATA = {
 const EXTRA = {"Local Specialties":[],"Enemy Drops":[["Aberrant Core of the Deep Shadow",1],["Accreted Fragment",1],["Accreted Growth",1],["Accreted Mass",1],["A Flower Yet to Bloom",1],["Agent's Sacrificial Knife",1],["Alien Life Core",1],["Artificed Dynamic Gear",1],["Axis of the Secret Source",1],["Bewildering Broadleaf",1],["Black Bronze Horn",1],["Black Crystal Horn",1],["Blazing Prismshell",1],["Broken Drive Shaft",1],["Chaos Axis",1],["Chaos Bolt",1],["Chaos Circuit",1],["Chaos Core",1],["Chaos Device",1],["Chaos Gear",1],["Chaos Module",1],["Chaos Oculus",1],["Chaos Storage",1],["Chasmlight Fin",1],["Chimeric Core",1],["Coiled Core of Life",1],["Cold-Cracked Shellshard",1],["Concealed Claw",1],["Concealed Talon",1],["Concealed Unguis",1],["Crystalline Cyst Dust",1],["Crystal Prism",1],["Damaged Prism",1],["Dark Statuette",1],["Dead Ley Line Branch",1],["Dead Ley Line Leaves",1],["Deathly Statuette",1],["Depleted Lunar Iron",1],["Desiccated Shell",1],["Dismal Prism",1],["Dormant Fungal Nucleus",1],["Drop of Tainted Water",1],["Energy Nectar",1],["Ethereal Crystal",1],["Ethereal Crystalscale Stone",1],["Ethereal Glimmershard",1],["Faded Flaming Hilt",1],["Faded Red Satin",1],["Famed Handguard",1],["Feathery Fin",1],["Forbidden Curse Scroll",1],["Foreign Synapse",1],["Fossilized Bone Shard",1],["Fractured Eye of the Deep Shadow",1],["Fractured Flaming Hilt",1],["Fractured Lunar Iron",1],["Fragile Bone Shard",1],["Frost-Etched Warrant",1],["Frostnight's Glimmer",1],["Frostnight's Glory",1],["Frostnight's Glow",1],["Fungal Spores",1],["Gloomy Statuette",1],["Glowing Remains",1],["Golden Raven Insignia",1],["Heart of the Secret Source",1],["Heavy Horn",1],["Hollow Root of Life",1],["Hooked Beak of the Deep Shadow",1],["Hunter's Sacrificial Knife",1],["Ignited Seed of Life",1],["Ignited Seeing Eye",1],["Ignited Stone",1],["Illusory Leafcoil",1],["Immaculate Warrant",1],["Inactivated Fungal Nucleus",1],["Inspector's Sacrificial Knife",1],["Jeweled Flaming Hilt",1],["Juvenile Fang",1],["Kageuchi Handguard",1],["Ley Line Sprout",1],["Lieutenant's Insignia",1],["Lightless Bone",1],["Locus of a Clear Will",1],["Luminescent Pollen",1],["Lunar Fin",1],["Marked Shell",1],["Mechanical Spur Gear",1],["Meshing Gear",1],["Mist Grass",1],["Mist Grass Pollen",1],["Mist Grass Wick",1],["Mistshroud Helmet",1],["Mistshroud Manifestation",1],["Mistshroud Plate",1],["Newborn Tainted Hydro Phantasm",1],["Old Handguard",1],["Old Operative's Pocket Watch",1],["Ominous Mask",1],["Operative's Constancy",1],["Operative's Standard Pocket Watch",1],["Polarizing Prism",1],["Precision Drive Shaft",1],["Prime Chimeric Nexus",1],["Radiant Exoskeleton",1],["Radiant Prism",1],["Refractive Bud",1],["Reinforced Drive Shaft",1],["Rich Red Brocade",1],["Rift Core",1],["Robust Fungal Nucleus",1],["Ruined Hilt",1],["Saurian-Crowned Warrior's Golden Whistle",1],["Scoop of Tainted Water",1],["Sealed Scroll",1],["Seasoned Fang",1],["Sentry's Wooden Whistle",1],["Sergeant's Insignia",1],["Shard of a Shattered Will",1],["Sharp Arrowhead",1],["Sheath of the Secret Source",1],["Shimmering Nectar",1],["Sigil of a Striding Will",1],["Silver Raven Insignia",1],["Slime Concentrate",1],["Slime Secretions",1],["Snowborn Heart of Ignorance",1],["Snowborn Heartshard",1],["Snowborn Mirrorheart",1],["Spectral Heart",1],["Spectral Husk",1],["Spectral Nucleus",1],["Splintered Hilt",1],["Sprout Node of Life",1],["Stained Mask",1],["Still-Smoldering Hilt",1],["Sturdy Bone Shard",1],["Sturdy Shell",1],["Symbiotic Chimeric Nucleus",1],["Tattered Warrant",1],["Transoceanic Chunk",1],["Transoceanic Pearl",1],["Treasured Flower",1],["Trimmed Red Silk",1],["Turbid Prism",1],["Tyrant's Fang",1],["Unblemished Lunar Iron",1],["Wanderer's Blooming Flower",1],["Warm Back-Shell",1],["Warrior's Metal Whistle",1],["Weathered Arrowhead",1],["Whopperflower Nectar",1],["Xenochromatic Crystal",1]],"Ores & Wood":[["Adhigama Wood",1],["Alder Wood",1],["Amethyst Lump",1],["Aralia Wood",1],["Ashen Aratiku Wood",1],["Ash Wood",1],["Athel Wood",1],["Bamboo Segment",1],["Bluebeech Wood",1],["Brightwood",1],["Condessence Crystal",1],["Cuihua Wood",1],["Cypress Wood",1],["Fir Wood",1],["Flammabomb Wood",1],["Fragrant Cedar Wood",1],["Hazelnut Wood",1],["Karmaphala Wood",1],["Larch Wood",1],["Linden Wood",1],["Magical Crystal Chunk",1],["Mallow Wood",1],["Maple Wood",1],["Mountain Date Wood",1],["Otogi Wood",1],["Peach Palm Wood",1],["Pedunculate Oak Wood",1],["Rainbowdrop Crystal",1],["Sandbearer Wood",1],["Silver Fir Wood",1],["Snow Poplar Wood",1],["Starsilver",1],["Torch Wood",1],["White Birch Wood",1],["White Chestnut Oak Wood",1],["Yumemiru Wood",1]],"Boss Drops":[["Dvalin's Plume",null],["Dvalin's Claw",null],["Dvalin's Sigh",null],["Tail of Boreas",null],["Ring of Boreas",null],["Spirit Locket of Boreas",null],["Cleansing Heart",1],["Tusk of Monoceros Caeli",null],["Shard of a Foul Legacy",null],["Shadow of the Warrior",null],["Juvenile Jade",1],["Dragon Lord's Crown",null],["Bloodjade Branch",null],["Gilded Scale",null],["Crystalline Bloom",1],["Marionette Core",1],["Perpetual Heart",1],["Smoldering Pearl",1],["Molten Moment",null],["Hellfire Butterfly",null],["Ashen Heart",null],["Dew of Repudiation",1],["Storm Beads",1],["Riftborn Regalia",1],["Dragonheir's False Fin",1],["Mudra of the Malefic General",null],["Tears of the Calamitous God",null],["The Meaning of Aeons",null],["Runic Fang",1],["Majestic Hooked Beak",1],["Thunderclap Fruitcore",1],["Perpetual Caliber",1],["Light Guiding Tetrahedron",1],["Quelled Creeper",1],["Puppet Strings",null],["Mirror of Mushin",null],["Daka's Bell",null],["Pseudo-Stamens",1],["Evergloom Ring",1],["Worldspan Fern",null],["Primordial Greenbloom",null],["Everamber",null],["Artificed Spare Clockwork Component — Coppelia",1],["Artificed Spare Clockwork Component — Coppelius",1],["Emperor's Resolution",1],["\"Tourbillon Device\"",1],["Fontemer Unihorn",1],["Lightless Silk String",null],["Lightless Eye of the Maelstrom",null],["Lightless Mass",null],["Water That Failed To Transcend",1],["Cloudseam Scale",1],["Fragment of a Golden Melody",1],["Fading Candle",null],["Silken Feather",null],["Denial and Judgment",null],["The Cornerstone of Stars and Flames",null],["Mark of the Binding Blessing",1],["Overripe Flamegranate",1],["Gold-Inscribed Secret Source Core",1],["Ensnaring Gaze",1],["Eroded Horn",null],["Eroded Sunfire",null],["Eroded Scale-Feather",null],["Talisman of the Enigmatic Land",1],["Sparkless Statue Core",1],["Ascended Sample: Knight",null],["Ascended Sample: Rook",null],["Ascended Sample: Queen",null]]};
 const MAX = {"Hurricane Seed":50,"Lightning Prism":50,"Dvalin's Plume":3,"Dvalin's Claw":3,"Dvalin's Sigh":3,"Tail of Boreas":3,"Ring of Boreas":3,"Spirit Locket of Boreas":3,"Basalt Pillar":50,"Hoarfrost Core":50,"Everflame Seed":50,"Cleansing Heart":50,"Tusk of Monoceros Caeli":3,"Shard of a Foul Legacy":3,"Shadow of the Warrior":3,"Juvenile Jade":50,"Dragon Lord's Crown":3,"Bloodjade Branch":3,"Gilded Scale":3,"Crystalline Bloom":50,"Marionette Core":50,"Perpetual Heart":50,"Smoldering Pearl":50,"Molten Moment":3,"Hellfire Butterfly":3,"Ashen Heart":3,"Dew of Repudiation":50,"Storm Beads":50,"Riftborn Regalia":50,"Dragonheir's False Fin":50,"Mudra of the Malefic General":3,"Tears of the Calamitous God":3,"The Meaning of Aeons":3,"Runic Fang":50,"Majestic Hooked Beak":50,"Thunderclap Fruitcore":50,"Perpetual Caliber":50,"Light Guiding Tetrahedron":50,"Quelled Creeper":50,"Puppet Strings":3,"Mirror of Mushin":3,"Daka's Bell":3,"Pseudo-Stamens":50,"Evergloom Ring":50,"Worldspan Fern":3,"Primordial Greenbloom":3,"Everamber":3,"Artificed Spare Clockwork Component — Coppelia":50,"Artificed Spare Clockwork Component — Coppelius":50,"Emperor's Resolution":50,"\"Tourbillon Device\"":50,"Fontemer Unihorn":50,"Lightless Silk String":3,"Lightless Eye of the Maelstrom":3,"Lightless Mass":3,"Water That Failed To Transcend":50,"Cloudseam Scale":50,"Fragment of a Golden Melody":50,"Fading Candle":3,"Silken Feather":3,"Denial and Judgment":3,"The Cornerstone of Stars and Flames":3,"Mark of the Binding Blessing":50,"Overripe Flamegranate":50,"Gold-Inscribed Secret Source Core":50,"Ensnaring Gaze":50,"Eroded Horn":3,"Eroded Sunfire":3,"Eroded Scale-Feather":3,"Talisman of the Enigmatic Land":50,"Sparkless Statue Core":50,"Ascended Sample: Knight":3,"Ascended Sample: Rook":3,"Ascended Sample: Queen":3};
 Object.entries(EXTRA).forEach(([g, list]) => DATA.Miscellaneous[1][g].push(...list.map(([n, p]) => ({ n, p, u: null }))));
+const R5 = ["The Catch", "End of the Line", "Fleuve Cendre Ferryman"];
+DATA.Miscellaneous[1].Fishing.push(...DATA.Miscellaneous[1].Fishing.filter(s => R5.includes(s.n)).map(s => ({ ...s, n: `${s.n} (R5)`, p: 240, hidden: true })));
 const ALL = Object.entries(DATA).flatMap(([cat, [, g]]) =>
   Object.entries(g).flatMap(([group, list]) => list.map(s => ({ ...s, cat, group }))));
 ALL.forEach((s, i) => s.id = i);
 
 const $ = id => document.getElementById(id);
 let cur = "php", cat = "Maintenance", cart = [], timer;
-try { cart = JSON.parse(localStorage.getItem("kuro-cart-9") || "[]").filter(i => ALL[i]); } catch {}
+try { cart = JSON.parse(localStorage.getItem("kuro-cart-10") || "[]").filter(i => ALL[i]); } catch {}
 
 const money = (p, u) => cur === "php" ? "₱" + p : "$" + u;
 const quote = s => (cur === "php" ? s.p : s.u) === null;
@@ -87,13 +89,18 @@ function nextIcon(img) {
   img.dataset.next = rest.slice(1).join(" ");
   img.src = rest[0];
 }
+const rank = s => {
+  if (!R5.includes(s.n)) return "";
+  const r5 = ALL.find(x => x.n === `${s.n} (R5)`);
+  return `<select class="rank" aria-label="Refinement of ${s.n}"><option value="${s.id}">R1 · Obtain weapon</option><option value="${r5.id}">R5 · Weapon + refinements</option></select>`;
+};
 const card = s => {
   if (s.cat === "Exploration") return `<div class="card item area"><div class="pic" style="--img:url('${IMG[s.id % IMG.length]}')"></div><h3>${s.n}</h3><b>${price(s)}</b><input type="hidden" value="1"><button class="pill" data-add="${s.id}">Add to cart +</button><details><summary>What’s included?</summary><p>Exploration of this area. Accounts already explored past 80% may be priced differently, so ask Kuro.</p></details></div>`;
   if (s.tier) return `<div class="card item pull"><h3>Pull farming</h3><small>₱25 per pull.</small><input type="number" min="1" max="200" value="1" aria-label="Number of pulls"><input type="range" min="1" max="200" value="1" aria-label="Pull slider"><div>${[-10, -5, -1, 1, 5, 10].map(v => `<button class="pill" data-bump="${v}">${v > 0 ? "+" + v : v}</button>`).join(" ")}</div><b>${pullText(1)}</b><button class="pill" data-add="${s.id}">+ Add</button></div>`;
   const parts = (s.note && s.note.startsWith("Commissions") ? s.note : s.n).split(/, | \+ | and /);
   const inside = s.cat === "Maintenance" && parts.length > 1
     ? `<details><summary>What’s included?</summary><ul>${parts.map(p => `<li>${p}</li>`).join("")}</ul></details>` : "";
-  return `<div class="card item">${s.cat === "Miscellaneous" ? `<img src="${icons(s)[0]}" data-next="${icons(s).slice(1).join(' ')}" width="64" height="64" loading="lazy" alt="" onerror="nextIcon(this)">` : ""}<h3>${s.n}</h3><small>${s.note || ""}</small><b>${price(s)}${s.cat === "Miscellaneous" && s.group !== "Fishing" && !quote(s) ? " / pc" : ""}</b>${s.cat === "Miscellaneous" ? `<small>Max ${MAX[s.n] || (s.group === "Fishing" ? 1 : 168)}</small>` : ""}<input type="number" min="1" max="${s.cat === "Miscellaneous" ? MAX[s.n] || (s.group === "Fishing" ? 1 : 168) : 200}" value="1" aria-label="Quantity of ${s.n}"><button class="pill" data-add="${s.id}">+ Add</button>${inside}</div>`;
+  return `<div class="card item">${s.cat === "Miscellaneous" ? `<img src="${icons(s)[0]}" data-next="${icons(s).slice(1).join(' ')}" width="64" height="64" loading="lazy" alt="" onerror="nextIcon(this)">` : ""}<h3>${s.n}</h3><small>${s.note || ""}</small>${rank(s)}<b>${price(s)}${s.cat === "Miscellaneous" && s.group !== "Fishing" && !quote(s) ? " / pc" : ""}</b>${s.cat === "Miscellaneous" ? `<small>Max ${MAX[s.n] || (s.group === "Fishing" ? 1 : 168)}</small>` : ""}<input type="number" min="1" max="${s.cat === "Miscellaneous" ? MAX[s.n] || (s.group === "Fishing" ? 1 : 168) : 200}" value="1" aria-label="Quantity of ${s.n}"><button class="pill" data-add="${s.id}">+ Add</button>${inside}</div>`;
 };
 const found = s => card({ ...s, note: `${s.cat}, ${s.group}${s.note ? ". " + s.note : ""}` });
 
@@ -109,7 +116,7 @@ function render() {
   $("title").textContent = cat;
   $("lead").textContent = text;
   const find = $("q2").value.trim().toLowerCase();
-  const match = g => ALL.filter(s => s.cat === cat && s.group === g && `${g} ${s.n} ${s.note || ""}`.toLowerCase().includes(find));
+  const match = g => ALL.filter(s => !s.hidden && s.cat === cat && s.group === g && `${g} ${s.n} ${s.note || ""}`.toLowerCase().includes(find));
   const names = Object.keys(groups).filter(g => match(g).length);
   $("gcount").textContent = `${names.length} service groups`;
   $("groups").innerHTML = `<div class="chips">${Object.keys(DATA).map(k => `<a class="chip${k === cat ? " sel" : ""}" href="#${k}">${k}</a>`).join("")}</div>` +
@@ -120,10 +127,10 @@ function render() {
         const sum = all.some(quote) ? "Ask for price" : money(all.reduce((t, x) => t + x.p, 0), all.reduce((t, x) => t + x.u, 0));
         return `<details class="card panel"${find ? " open" : ""}><summary class="cover" style="--img:url('${IMG[i % IMG.length]}')"><h2>${g}</h2><span>Tap to open</span></summary><div class="items">${list.map(card).join("")}</div><div class="card bundle"><h3>${g} bundle, all areas</h3><b>${sum}</b> <button class="pill" data-bundle="${all.map(x => x.id)}">Add bundle +</button></div></details>`;
       }
-      return `<div class="card panel" id="g${i}"><div class="cover" style="--img:url('${IMG[(Object.keys(DATA).indexOf(cat) + i) % IMG.length]}')"><h2>${g}</h2><span>${list.length} items</span></div><div class="items">${list.map(card).join("")}</div></div>`;
+      return `<div class="card panel" id="g${i}"><div class="cover" style="--img:url('${IMG[(Object.keys(DATA).indexOf(cat) + i) % IMG.length]}')"><h2>${g}</h2><span>${list.length} items</span></div><div class="items${cat === "Miscellaneous" ? " row" : ""}">${list.map(card).join("")}</div></div>`;
     }).join("") + (names.length ? "" : "<p>No match. Try a shorter word.</p>");
   const q = $("q").value.trim().toLowerCase();
-  $("found").innerHTML = q ? ALL.filter(s => `${s.cat} ${s.group} ${s.n} ${s.note || ""}`.toLowerCase().includes(q)).map(found).join("") || "<p>No match. Try a shorter word.</p>" : "";
+  $("found").innerHTML = q ? ALL.filter(s => !s.hidden && `${s.cat} ${s.group} ${s.n} ${s.note || ""}`.toLowerCase().includes(q)).map(found).join("") || "<p>No match. Try a shorter word.</p>" : "";
   renderCart();
 }
 
@@ -147,7 +154,7 @@ function renderCart() {
   $("items").innerHTML = cart.length
     ? [...new Set(cart)].map(id => `<div class="card line"><span>${ALL[id].n} × ${count(id)}<small>${ALL[id].cat}, ${ALL[id].group}</small></span><b>${price(ALL[id])}</b><button class="pill" data-del="${id}">Remove</button></div>`).join("") + `<h3>Estimated total: ${total()}</h3>`
     : `<p class="card">Your cart is empty. Pick a service first.</p>`;
-  try { localStorage.setItem("kuro-cart-9", JSON.stringify(cart)); } catch {}
+  try { localStorage.setItem("kuro-cart-10", JSON.stringify(cart)); } catch {}
 }
 
 function toast(msg) {
@@ -174,8 +181,9 @@ addEventListener("click", e => {
   if (b.dataset.add !== undefined) {
     const input = b.closest(".item").querySelector("input");
     const qty = Math.min(+input.max || 200, Math.max(1, Math.floor(+input.value) || 1));
-    cart.push(...Array(qty).fill(+b.dataset.add));
-    toast(`${qty} × ${ALL[b.dataset.add].n} added to cart`);
+    const id = +(b.closest(".item").querySelector("select.rank")?.value ?? b.dataset.add);
+    cart.push(...Array(qty).fill(id));
+    toast(`${qty} × ${ALL[id].n} added to cart`);
     renderCart();
   } else if (b.dataset.bundle) {
     b.dataset.bundle.split(",").forEach(id => { if (!cart.includes(+id)) cart.push(+id); });
@@ -228,4 +236,7 @@ addEventListener("input", e => {
 addEventListener("click", e => {
   const b = e.target.closest("[data-bump]");
   if (b) setPulls(b.closest(".pull"), +b.closest(".pull").querySelector("input").value + +b.dataset.bump);
+});
+addEventListener("change", e => {
+  if (e.target.matches("select.rank")) e.target.closest(".item").querySelector("b").textContent = price(ALL[e.target.value]);
 });
