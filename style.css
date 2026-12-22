@@ -99,3 +99,6 @@ summary.cover{cursor:pointer;list-style:none}
 .items.row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:12px}
 .items.row .item{flex:0 0 180px}
 .rank{font:inherit;font-size:14px;width:100%;border:2px solid var(--sky);border-radius:10px}
+
+.gsearch{width:100%;margin-top:12px;font:inherit;padding:8px 16px;border:2px solid var(--blue);border-radius:18px}
+.items .item[hidden]{display:none}
