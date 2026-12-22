@@ -1,4 +1,8 @@
 const rows = s => s.split(";").map(r => r.split("|")).map(([n, p, u, note]) => ({ n, p: p ? +p : null, u: u ? +u : null, note }));
+const mats = (p, names) => names.split(";").map(n => ({ n, p, u: null }));
+const PULL = { first: null, after: null };
+const pullCost = n => Math.min(n, 50) * PULL.first + Math.max(0, n - 50) * PULL.after;
+const pullText = n => cur === "php" && PULL.first !== null && PULL.after !== null ? "₱" + pullCost(n) : "Ask for price";
 const DATA = {
   Maintenance: ["", {
     Daily: rows("Commissions|15|0.5;Resin burn|15|0.5;Commissions + resin burn|25|1"),
@@ -20,10 +24,14 @@ const DATA = {
     Regions: rows("Mondstadt;Liyue;Inazuma;Sumeru;Natlan;Snezhnaya")
   }],
   "Material Farming": ["", {
-    Materials: rows("Local specialties;Enemy drops;Ores and wood;Boss drops;Fishing")
+    "Local specialties": mats(null, "Wolfhook;Valberry;Cecilia;Windwheel Aster;Philanemo Mushroom;Jueyun Chili;Noctilucous Jade;Silk Flower;Glaze Lily;Qingxin;Violetgrass;Sakura Bloom;Naku Weed;Padisarah;Nilotpala Lotus"),
+    "Enemy drops": mats(null, "Slime Condensate;Damaged Mask;Divining Scroll;Treasure Hoarder Insignia;Firm Arrowhead;Recruit’s Insignia"),
+    "Ores and wood": mats(null, "Iron Chunk;White Iron Chunk;Crystal Chunk;Birch Wood;Pine Wood"),
+    "Boss drops": mats(null, "Hurricane Seed;Lightning Prism;Basalt Pillar;Hoarfrost Core;Everflame Seed"),
+    Fishing: mats(null, "Medaka;Betta;Pufferfish;Lunged Stickleback")
   }],
   "Pull Farming": ["", {
-    Pulls: rows("Per pull")
+    Pulls: [{ n: "Per pull", p: null, u: null, tier: true }]
   }],
   Quests: ["", {
     Quests: rows("Archon quest;Story quest;World quest;Hangout event")
@@ -35,11 +43,11 @@ ALL.forEach((s, i) => s.id = i);
 
 const $ = id => document.getElementById(id);
 let cur = "php", cat = "Maintenance", cart = [], timer;
-try { cart = JSON.parse(localStorage.getItem("kuro-cart-3") || "[]").filter(i => ALL[i]); } catch {}
+try { cart = JSON.parse(localStorage.getItem("kuro-cart-4") || "[]").filter(i => ALL[i]); } catch {}
 
 const money = (p, u) => cur === "php" ? "₱" + p : "$" + u;
 const quote = s => (cur === "php" ? s.p : s.u) === null;
-const price = s => quote(s) ? "Ask for price" : money(s.p, s.u);
+const price = s => s.tier ? (cart.includes(s.id) ? pullText(cart.filter(i => i === s.id).length) + " total" : "Ask for price") : quote(s) ? "Ask for price" : money(s.p, s.u);
 const IMG = [
   "https://images6.alphacoders.com/117/thumb-1920-1173817.jpg",
   "https://images4.alphacoders.com/136/thumb-1920-1360814.png",
@@ -52,6 +60,7 @@ const IMG = [
   "https://images5.alphacoders.com/129/thumb-1920-1292433.jpg"
 ];
 const card = s => {
+  if (s.tier) return `<div class="card item pull"><h3>Pull farming</h3><small>Pulls 1 to 50 have one rate. Pull 51 and up have another.</small><input type="number" min="1" max="200" value="1" aria-label="Number of pulls"><input type="range" min="1" max="200" value="1" aria-label="Pull slider"><div>${[-10, -5, -1, 1, 5, 10].map(v => `<button class="pill" data-bump="${v}">${v > 0 ? "+" + v : v}</button>`).join(" ")}</div><b>${pullText(1)}</b><button class="pill" data-add="${s.id}">+ Add</button></div>`;
   const parts = (s.note && s.note.startsWith("Commissions") ? s.note : s.n).split(/, | \+ | and /);
   const inside = s.cat === "Maintenance" && parts.length > 1
     ? `<details><summary>What’s included?</summary><ul>${parts.map(p => `<li>${p}</li>`).join("")}</ul></details>` : "";
@@ -85,9 +94,11 @@ function render() {
 }
 
 const total = () => {
+  const pulls = cart.filter(i => ALL[i].tier).length;
+  const known = pulls && pullText(pulls) !== "Ask for price";
   const paid = cart.map(i => ALL[i]).filter(s => !quote(s));
-  const rest = cart.length - paid.length;
-  return money(paid.reduce((t, s) => t + s.p, 0), paid.reduce((t, s) => t + s.u, 0)) + (rest ? ` + ${rest} to be quoted` : "");
+  const rest = cart.length - paid.length - (known ? pulls : 0);
+  return money(paid.reduce((t, s) => t + s.p, known ? pullCost(pulls) : 0), paid.reduce((t, s) => t + s.u, 0)) + (rest ? ` + ${rest} to be quoted` : "");
 };
 
 const count = id => cart.filter(i => i === id).length;
@@ -102,7 +113,7 @@ function renderCart() {
   $("items").innerHTML = cart.length
     ? [...new Set(cart)].map(id => `<div class="card line"><span>${ALL[id].n} × ${count(id)}<small>${ALL[id].cat}, ${ALL[id].group}</small></span><b>${price(ALL[id])}</b><button class="pill" data-del="${id}">Remove</button></div>`).join("") + `<h3>Estimated total: ${total()}</h3>`
     : `<p class="card">Your cart is empty. Pick a service first.</p>`;
-  try { localStorage.setItem("kuro-cart-3", JSON.stringify(cart)); } catch {}
+  try { localStorage.setItem("kuro-cart-4", JSON.stringify(cart)); } catch {}
 }
 
 function toast(msg) {
@@ -149,7 +160,7 @@ $("q2").oninput = render;
 $("find").onclick = () => setTimeout(() => $("q").focus(), 100);
 $("copy").onclick = async () => {
   const text = "Hi Kuro! I would like to order:\n" +
-    [...new Set(cart)].map(i => `- ${ALL[i].cat}, ${ALL[i].group}: ${ALL[i].n} × ${count(i)} (${price(ALL[i])} each)`).join("\n") +
+    [...new Set(cart)].map(i => `- ${ALL[i].cat}, ${ALL[i].group}: ${ALL[i].n} × ${count(i)} (${price(ALL[i])}${ALL[i].tier ? "" : " each"})`).join("\n") +
     `\nEstimated total: ${total()}` +
     ($("notes").value.trim() ? `\nNotes: ${$("notes").value.trim()}` : "");
   try {
@@ -166,16 +177,16 @@ $("clear").onclick = () => { cart = []; renderCart(); };
 addEventListener("hashchange", route);
 route();
 
-const VOUCHES = { Facebook: [], Discord: [], Instagram: [] };
-$("vouches").innerHTML = Object.entries(VOUCHES).map(([name, list]) =>
-  `<div class="card vouch"><h3><i class="fa-brands fa-${name.toLowerCase()}" aria-hidden="true"></i> ${name}</h3>${list.length
-    ? `<img src="${list[0]}" alt="${name} vouch"><button class="pill" data-slide="${name}" data-step="-1" aria-label="Previous">‹</button> <button class="pill" data-slide="${name}" data-step="1" aria-label="Next">›</button>`
-    : "<p>Vouches coming soon.</p>"}</div>`).join("");
-const at = {};
-$("vouches").onclick = e => {
-  const b = e.target.closest("[data-slide]");
-  if (!b) return;
-  const name = b.dataset.slide, list = VOUCHES[name];
-  at[name] = ((at[name] || 0) + +b.dataset.step + list.length) % list.length;
-  b.parentElement.querySelector("img").src = list[at[name]];
-};
+function setPulls(box, value) {
+  const n = Math.min(200, Math.max(1, Math.floor(value) || 1));
+  box.querySelectorAll("input").forEach(i => i.value = n);
+  box.querySelector("b").textContent = pullText(n);
+}
+addEventListener("input", e => {
+  const box = e.target.closest(".pull");
+  if (box && e.target.value) setPulls(box, +e.target.value);
+});
+addEventListener("click", e => {
+  const b = e.target.closest("[data-bump]");
+  if (b) setPulls(b.closest(".pull"), +b.closest(".pull").querySelector("input").value + +b.dataset.bump);
+});
