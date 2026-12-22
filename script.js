@@ -1,14 +1,14 @@
 const rows = s => s.split(";").map(r => r.split("|")).map(([n, p, u, note]) => ({ n, p: p ? +p : null, u: u ? +u : null, note }));
 const mats = (p, names) => names.split(";").map(n => ({ n, p, u: null }));
-const PULL = { first: null, after: null };
+const PULL = { first: 25, after: 25 };
 const pullCost = n => Math.min(n, 50) * PULL.first + Math.max(0, n - 50) * PULL.after;
 const pullText = n => cur === "php" && PULL.first !== null && PULL.after !== null ? "₱" + pullCost(n) : "Ask for price";
 const DATA = {
   Maintenance: ["", {
-    Daily: rows("Commissions|15|0.5;Resin burn|15|0.5;Commissions + resin burn|25|1"),
-    Weekly: rows("Commissions|80|2;Resin burn|80|2;Commissions + resin burn|120|3;BP task|50"),
-    Monthly: rows("Commissions|300|6;Resin burn|300|6;Commissions + resin burn|500|10;Commissions + resin burn + BP task|450;Commissions, resin and endgame|850|15;Commissions, resin and events|850|15;Full package|1000|18|Commissions, resin, endgame and all events"),
-    Patch: rows("Commissions|500|10;Resin burn|500|10;Commissions + resin burn|750|13;Commissions + resin burn + BP task|600;Commissions, resin and endgame|1150|20;Commissions, resin and events|1150|20;Full package|1300|22.5|Commissions, resin, endgame and all events")
+    Daily: rows("Commissions|15|0.5;Resin burn|15|0.5;Commissions + resin burn|20"),
+    Weekly: rows("Commissions|80|2;Resin burn|80|2;Commissions + resin burn|110;Weekly BP task|50;Commissions + resin burn + BP task|150"),
+    Monthly: rows("Commissions|270;Resin burn|270;Commissions + resin burn|350;Commissions + resin burn + BP task|450;Commissions + resin burn + Abyss + Theater + Stygian|800;Commissions + resin burn + major events + minor events|800;Commissions + resin burn + Abyss + Theater + Stygian + major events + minor events|1000"),
+    Patch: rows("Commissions|375;Resin burn|375;Commissions + resin burn|500;Commissions + resin burn + BP task|600;Commissions + resin burn + Abyss + Theater + Stygian|1000;Commissions + resin burn + major events + minor events|1000;Commissions + resin burn + Abyss + Theater + Stygian + major events + minor events|1200")
   }],
   Ascension: ["", {
     Character: rows("Phase 1|0|0;Phase 2|10|0.5;Phase 3|25|1;Phase 4|40|1.5;Phase 5|60|2;Phase 6|100|3;All phases|235|8"),
@@ -21,14 +21,22 @@ const DATA = {
     "Stygian Onslaught": rows("Normal to Hard|95|3|Per difficulty;Normal to Hard set|280|5;Menacing to Fearless|190|4|Per difficulty;Menacing to Fearless set|350|6.5;Dire difficulty|300|5.5")
   }],
   Exploration: ["", {
-    Regions: rows("Mondstadt;Liyue;Inazuma;Sumeru;Natlan;Snezhnaya")
+    "Mondstadt": rows("Starfell Valley|200;Brightcrown|150;Windwail|125;Galesong Hill|90;Dragonspine|350;Windrest Peak|150;Temple of Space|400"),
+    "Liyue": rows("Lisha|120;Sea of Clouds|185;Qiongji Estuary|200;Bishui Plains|225;Minlin|285;Chasm Surface|200;Chasm Underground|300;Chenyu Upper Valley|225;Chenyu Southern Mountains|235;Chenyu Mt. Laixin|65"),
+    "Inazuma": rows("Narukami|225;Kannazuka|180;Yashiori|150;Seirai|175;Watatsumi|170;Tsurumi|250;Enkanomiya|450"),
+    "Sumeru Forest": rows("Lost Nursery|30;Vanarana|75;Lokapala Jungle|150;Ashavan Realm|300;Avidya Forest|165;Ardravi Valley|180;Vissudha Field|145"),
+    "Sumeru Desert": rows("Hypostyle Desert|250;Land of Lower Setekh|185;Land of Upper Setekh|135;Hadramaveth|500;Gavireh Lajavard|215;Realm of Farakhkert|200"),
+    "Fontaine": rows("Belleau Region|120;Beryl Region|185;Court of Fontaine|275;Liffey Region|175;Fontaine Research Institute Region|230;Erinnyes Forest|180;Morte Region|200;Nostoi Region|90;Sea of Bygone Eras|300"),
+    "Natlan": rows("Coatepec Mountain|235;Basin of Unnumbered Flames|165;Tequemecan Valley|225;Toyac Springs|170;Quahuacan Cliff|125;Tezcatepetonco Range|150;Ochkanatlan|280;Atocpan|250;Ancient Sacred Mountain|285;Easybreeze Holiday Resort|350"),
+    "Nod-Krai": rows("Hiisi Island|200;Paha Isle|225;Lempo Isle|350;Voidsea Outlook|225;Wavechaser Plain|240;Ashveil Peak|195"),
+    "Snezhnaya": rows("Volkodka Tundra|255;Everfrozen Earth|315;Fellfrost Peak|325;Flamefeather Valley|200;White Birch Snowgrave|225;Novokitezhgrad|345;Wingspan Peak|395")
   }],
   "Material Farming": ["", {
-    "Local specialties": mats(null, "Wolfhook;Valberry;Cecilia;Windwheel Aster;Philanemo Mushroom;Jueyun Chili;Noctilucous Jade;Silk Flower;Glaze Lily;Qingxin;Violetgrass;Sakura Bloom;Naku Weed;Padisarah;Nilotpala Lotus"),
-    "Enemy drops": mats(null, "Slime Condensate;Damaged Mask;Divining Scroll;Treasure Hoarder Insignia;Firm Arrowhead;Recruit’s Insignia"),
-    "Ores and wood": mats(null, "Iron Chunk;White Iron Chunk;Crystal Chunk;Birch Wood;Pine Wood"),
-    "Boss drops": mats(null, "Hurricane Seed;Lightning Prism;Basalt Pillar;Hoarfrost Core;Everflame Seed"),
-    Fishing: mats(null, "Medaka;Betta;Pufferfish;Lunged Stickleback")
+    "Local specialties": mats(1, "Wolfhook;Valberry;Cecilia;Windwheel Aster;Philanemo Mushroom;Jueyun Chili;Noctilucous Jade;Silk Flower;Glaze Lily;Qingxin;Violetgrass;Sakura Bloom;Naku Weed;Padisarah;Nilotpala Lotus"),
+    "Enemy drops": mats(1, "Slime Condensate;Damaged Mask;Divining Scroll;Treasure Hoarder Insignia;Firm Arrowhead;Recruit’s Insignia"),
+    "Ores and wood": mats(1, "Iron Chunk;White Iron Chunk;Crystal Chunk;Birch Wood;Pine Wood"),
+    "Boss drops": mats(1, "Hurricane Seed;Lightning Prism;Basalt Pillar;Hoarfrost Core;Everflame Seed"),
+    Fishing: mats(1, "Medaka;Betta;Pufferfish;Lunged Stickleback")
   }],
   "Pull Farming": ["", {
     Pulls: [{ n: "Per pull", p: null, u: null, tier: true }]
@@ -43,7 +51,7 @@ ALL.forEach((s, i) => s.id = i);
 
 const $ = id => document.getElementById(id);
 let cur = "php", cat = "Maintenance", cart = [], timer;
-try { cart = JSON.parse(localStorage.getItem("kuro-cart-4") || "[]").filter(i => ALL[i]); } catch {}
+try { cart = JSON.parse(localStorage.getItem("kuro-cart-6") || "[]").filter(i => ALL[i]); } catch {}
 
 const money = (p, u) => cur === "php" ? "₱" + p : "$" + u;
 const quote = s => (cur === "php" ? s.p : s.u) === null;
@@ -59,12 +67,15 @@ const IMG = [
   "https://images7.alphacoders.com/112/thumb-1920-1129597.jpg",
   "https://images5.alphacoders.com/129/thumb-1920-1292433.jpg"
 ];
+const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const ICONS = {"wolfhook":"100021","valberry":"100022","cecilia":"100023","windwheel-aster":"100024","philanemo-mushroom":"100025","jueyun-chili":"100027","noctilucous-jade":"100028","silk-flower":"100029","glaze-lily":"100030","qingxin":"100031","violetgrass":"100034","sakura-bloom":"101202","naku-weed":"101205","padisarah":"101214","nilotpala-lotus":"101215","slime-condensate":"112002","damaged-mask":"112005","divining-scroll":"112008","treasure-hoarder-insignia":"112035","firm-arrowhead":"112011","recruit-s-insignia":"112032","iron-chunk":"101001","white-iron-chunk":"101002","crystal-chunk":"101003","birch-wood":"101301","pine-wood":"101303","hurricane-seed":"113001","lightning-prism":"113002","basalt-pillar":"113009","hoarfrost-core":"113010","everflame-seed":"113011","medaka":"131000","betta":"131007","pufferfish":"131019","lunged-stickleback":"131006"};
 const card = s => {
-  if (s.tier) return `<div class="card item pull"><h3>Pull farming</h3><small>Pulls 1 to 50 have one rate. Pull 51 and up have another.</small><input type="number" min="1" max="200" value="1" aria-label="Number of pulls"><input type="range" min="1" max="200" value="1" aria-label="Pull slider"><div>${[-10, -5, -1, 1, 5, 10].map(v => `<button class="pill" data-bump="${v}">${v > 0 ? "+" + v : v}</button>`).join(" ")}</div><b>${pullText(1)}</b><button class="pill" data-add="${s.id}">+ Add</button></div>`;
+  if (s.cat === "Exploration") return `<div class="card item area"><div class="pic" style="--img:url('${IMG[s.id % IMG.length]}')"></div><h3>${s.n}</h3><b>${price(s)}</b><input type="hidden" value="1"><button class="pill" data-add="${s.id}">Add to cart +</button><details><summary>What’s included?</summary><p>Exploration of this area. Accounts already explored past 80% may be priced differently, so ask Kuro.</p></details></div>`;
+  if (s.tier) return `<div class="card item pull"><h3>Pull farming</h3><small>₱25 per pull.</small><input type="number" min="1" max="200" value="1" aria-label="Number of pulls"><input type="range" min="1" max="200" value="1" aria-label="Pull slider"><div>${[-10, -5, -1, 1, 5, 10].map(v => `<button class="pill" data-bump="${v}">${v > 0 ? "+" + v : v}</button>`).join(" ")}</div><b>${pullText(1)}</b><button class="pill" data-add="${s.id}">+ Add</button></div>`;
   const parts = (s.note && s.note.startsWith("Commissions") ? s.note : s.n).split(/, | \+ | and /);
   const inside = s.cat === "Maintenance" && parts.length > 1
     ? `<details><summary>What’s included?</summary><ul>${parts.map(p => `<li>${p}</li>`).join("")}</ul></details>` : "";
-  return `<div class="card item"><h3>${s.n}</h3><small>${s.note || ""}</small><b>${price(s)}</b><input type="number" min="1" max="200" value="1" aria-label="Quantity of ${s.n}"><button class="pill" data-add="${s.id}">+ Add</button>${inside}</div>`;
+  return `<div class="card item">${s.cat === "Material Farming" ? `<img src="https://enka.network/ui/UI_ItemIcon_${ICONS[slug(s.n)]}.png" loading="lazy" alt="" onerror="this.remove()">` : ""}<h3>${s.n}</h3><small>${s.note || ""}</small><b>${price(s)}</b><input type="number" min="1" max="${s.cat === "Material Farming" ? 168 : 200}" value="1" aria-label="Quantity of ${s.n}"><button class="pill" data-add="${s.id}">+ Add</button>${inside}</div>`;
 };
 const found = s => card({ ...s, note: `${s.cat}, ${s.group}${s.note ? ". " + s.note : ""}` });
 
@@ -86,6 +97,11 @@ function render() {
   $("groups").innerHTML = `<div class="chips">${Object.keys(DATA).map(k => `<a class="chip${k === cat ? " sel" : ""}" href="#${k}">${k}</a>`).join("")}</div>` +
     names.map((g, i) => {
       const list = match(g);
+      if (cat === "Exploration") {
+        const all = ALL.filter(x => x.cat === cat && x.group === g);
+        const sum = all.some(quote) ? "Ask for price" : money(all.reduce((t, x) => t + x.p, 0), all.reduce((t, x) => t + x.u, 0));
+        return `<details class="card panel"${find ? " open" : ""}><summary class="cover" style="--img:url('${IMG[i % IMG.length]}')"><h2>${g}</h2><span>Tap to open</span></summary><div class="items">${list.map(card).join("")}</div><div class="card bundle"><h3>${g} bundle, all areas</h3><b>${sum}</b> <button class="pill" data-bundle="${all.map(x => x.id)}">Add bundle +</button></div></details>`;
+      }
       return `<div class="card panel" id="g${i}"><div class="cover" style="--img:url('${IMG[(Object.keys(DATA).indexOf(cat) + i) % IMG.length]}')"><h2>${g}</h2><span>${list.length} items</span></div><div class="items">${list.map(card).join("")}</div></div>`;
     }).join("") + (names.length ? "" : "<p>No match. Try a shorter word.</p>");
   const q = $("q").value.trim().toLowerCase();
@@ -113,7 +129,7 @@ function renderCart() {
   $("items").innerHTML = cart.length
     ? [...new Set(cart)].map(id => `<div class="card line"><span>${ALL[id].n} × ${count(id)}<small>${ALL[id].cat}, ${ALL[id].group}</small></span><b>${price(ALL[id])}</b><button class="pill" data-del="${id}">Remove</button></div>`).join("") + `<h3>Estimated total: ${total()}</h3>`
     : `<p class="card">Your cart is empty. Pick a service first.</p>`;
-  try { localStorage.setItem("kuro-cart-4", JSON.stringify(cart)); } catch {}
+  try { localStorage.setItem("kuro-cart-6", JSON.stringify(cart)); } catch {}
 }
 
 function toast(msg) {
@@ -141,6 +157,10 @@ addEventListener("click", e => {
     const qty = Math.min(200, Math.max(1, Math.floor(+b.closest(".item").querySelector("input").value) || 1));
     cart.push(...Array(qty).fill(+b.dataset.add));
     toast(`${qty} × ${ALL[b.dataset.add].n} added to cart`);
+    renderCart();
+  } else if (b.dataset.bundle) {
+    b.dataset.bundle.split(",").forEach(id => { if (!cart.includes(+id)) cart.push(+id); });
+    toast("Bundle added to cart");
     renderCart();
   } else if (b.dataset.del !== undefined) {
     cart = cart.filter(id => id !== +b.dataset.del);
