@@ -75,7 +75,7 @@ const card = s => {
   const parts = (s.note && s.note.startsWith("Commissions") ? s.note : s.n).split(/, | \+ | and /);
   const inside = s.cat === "Maintenance" && parts.length > 1
     ? `<details><summary>What’s included?</summary><ul>${parts.map(p => `<li>${p}</li>`).join("")}</ul></details>` : "";
-  return `<div class="card item">${s.cat === "Material Farming" ? `<img src="https://enka.network/ui/UI_ItemIcon_${ICONS[slug(s.n)]}.png" loading="lazy" alt="" onerror="this.remove()">` : ""}<h3>${s.n}</h3><small>${s.note || ""}</small><b>${price(s)}</b><input type="number" min="1" max="${s.cat === "Material Farming" ? 168 : 200}" value="1" aria-label="Quantity of ${s.n}"><button class="pill" data-add="${s.id}">+ Add</button>${inside}</div>`;
+  return `<div class="card item">${s.cat === "Material Farming" ? `<img src="https://keroes.pages.dev/assets/material-icons/UI_ItemIcon_${ICONS[slug(s.n)]}.png" loading="lazy" alt="" onerror="this.onerror=()=>this.remove();this.src='https://enka.network/ui/UI_ItemIcon_${ICONS[slug(s.n)]}.png'">` : ""}<h3>${s.n}</h3><small>${s.note || ""}</small><b>${price(s)}</b><input type="number" min="1" max="${s.cat === "Material Farming" ? 168 : 200}" value="1" aria-label="Quantity of ${s.n}"><button class="pill" data-add="${s.id}">+ Add</button>${inside}</div>`;
 };
 const found = s => card({ ...s, note: `${s.cat}, ${s.group}${s.note ? ". " + s.note : ""}` });
 
