@@ -124,12 +124,12 @@ function toast(msg) {
 }
 
 function route() {
-  const hash = location.hash.slice(1) || "home";
+  const hash = decodeURIComponent(location.hash.slice(1)) || "home";
   if (DATA[hash]) cat = hash;
   $("q2").value = "";
   const view = DATA[hash] ? "list" : $(hash) ? hash : "home";
   document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === view));
-  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("sel", a.hash === "#" + hash && a.id !== "find"));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("sel", decodeURIComponent(a.hash) === "#" + hash && a.id !== "find"));
   render();
   scrollTo(0, 0);
 }
