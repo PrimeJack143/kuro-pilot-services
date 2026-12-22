@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuro Piloting</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Patrick+Hand&family=Sansita+Swashed&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav></nav>
+<div class="frame">
+<main>
+  <section id="home">
+    <header class="hero"><img src="https://kurosleepyash.carrd.co/assets/images/image01.jpg?v=577885de" alt="Kuro Piloting banner"></header>
+    <h2>Talk to Kuro</h2>
+    <div class="grid three">
+      <a class="card" href="https://www.facebook.com/profile.php?id=61596406747009" target="_blank" rel="noopener"><h3><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</h3>Send your order here</a>
+      <a class="card" href="https://discord.gg/gak95WuyS8" target="_blank" rel="noopener"><h3><i class="fa-brands fa-discord" aria-hidden="true"></i> Discord</h3>Join the server</a>
+      <a class="card" href="https://docs.google.com/spreadsheets/d/1ryrMBR72FGwR1B6gAEqlnaO2TU23l-VXpC3Qoa5tDU4/edit?usp=sharing" target="_blank" rel="noopener"><h3>Pending tracker</h3>Check your order</a>
+    </div>
+    <div class="stripes"><h2>Looking for a service?</h2><input id="q" type="search" placeholder="Try abyss, resin, weapon" aria-label="Search services"><div class="items" id="found"></div></div>
+    <h2>Browse services</h2>
+    <div class="grid big" id="cats"></div>
+  </section>
+  <section id="list"><header class="card intro"><h2 id="title"></h2><p id="lead"></p><p class="ticks"><span>✓ Build your own order</span><span>✓ Instant price estimate</span><span>✓ Copy and send summary</span></p></header><div class="bar"><input id="q2" type="search" placeholder="Search services" aria-label="Search this category"><span id="gcount"></span></div><div id="groups"></div></section>
+  <section id="cart"><h2>Your order</h2><div id="items"></div><div id="extras"><textarea id="notes" rows="4" placeholder="Server, progress, deadline or special instructions. Never put your password here." aria-label="Order notes"></textarea><p><label><input type="checkbox" id="agree"> I have read and agree to the <a href="#tnc"><u>terms and conditions</u></a>.</label></p><button class="pill" id="clear">Clear cart</button></div><button class="pill" id="copy">Copy order</button><p>Copied your order? Send it on <a href="https://www.facebook.com/profile.php?id=61596406747009" target="_blank" rel="noopener"><u>Facebook</u></a> or <a href="https://discord.gg/gak95WuyS8" target="_blank" rel="noopener"><u>Discord</u></a>.</p><textarea id="order" rows="8" readonly hidden></textarea></section>
+  <section id="tnc"><h2>Terms and conditions</h2><ol class="card">
+    <li>Payment comes first. If you can’t pay in full, a 50% down payment is okay.</li>
+    <li>The service is finished once fully paid. If not, the work only goes as far as the percentage you paid.</li>
+    <li>Rush orders have an additional fee. Please be patient if you can’t cover it.</li>
+    <li>A vouch or honest feedback is a must, free or paid. No vouch means a ban from services.</li>
+    <li>Be patient and polite. Rude clients may be cancelled or banned.</li>
+    <li>You can’t change your mind once the pilot has made progress on your account.</li>
+  </ol></section>
+  <section id="about"><h2>About Kuro</h2><div class="card"><p>Filipino Genshin and HSR pilot, graphic designer, buy and seller, and middleman. Genderfluid, prefers he/him (any is fine).</p><p><b>Do not interact:</b> pedophiles, racists, homophobes, transphobes, political or religious debators, ableists.</p><p><b>Big no no:</b> bogus or ghosters, generative AI users, toxic clients, ragebaiters.</p></div></section>
+</main>
+<footer><a class="pill" href="#tnc">T &amp; C</a><a class="pill" href="#about">About</a><a class="pill" href="https://www.instagram.com/kuro.sleepy.ashe/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a><a class="pill" href="https://www.facebook.com/profile.php?id=61596406747009" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</a><a class="pill" href="https://discord.gg/gak95WuyS8" target="_blank" rel="noopener"><i class="fa-brands fa-discord" aria-hidden="true"></i> Discord</a><a class="pill" href="https://artfol.app/@kurosleepyashe" target="_blank" rel="noopener">Artfol</a></footer>
+</div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
