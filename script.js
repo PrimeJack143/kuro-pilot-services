@@ -105,7 +105,7 @@ const card = s => {
 const found = s => card({ ...s, note: `${s.cat}, ${s.group}${s.note ? ". " + s.note : ""}` });
 
 document.querySelector("nav").innerHTML =
-  `<a class="brand" href="#home">Kuro</a><details id="contact"><summary>Contact</summary><div class="menu-box"><small>Send your order to Kuro</small><a href="https://discord.gg/gak95WuyS8" target="_blank" rel="noopener"><i class="fa-brands fa-discord" aria-hidden="true"></i> Discord</a><a href="https://www.facebook.com/profile.php?id=61596406747009" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</a><a href="https://www.instagram.com/kuro.sleepy.ashe/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a></div></details><a href="#home">Home</a>` +
+  `<a class="brand" href="#home">Kuro</a><button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button><details id="contact"><summary>Contact</summary><div class="menu-box"><small>Send your order to Kuro</small><a href="https://discord.gg/gak95WuyS8" target="_blank" rel="noopener"><i class="fa-brands fa-discord" aria-hidden="true"></i> Discord</a><a href="https://www.facebook.com/profile.php?id=61596406747009" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</a><a href="https://www.instagram.com/kuro.sleepy.ashe/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a></div></details><a href="#home">Home</a>` +
   Object.keys(DATA).map(k => `<a href="#${k}">${k}</a>`).join("") +
   `<span></span><a class="navbtn" href="#home" id="find"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</a><a class="navbtn" href="#cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Cart <b id="count"></b></a><label class="navbtn"><i class="fa-solid fa-globe" aria-hidden="true"></i><select id="cur" aria-label="Pricing country"><option value="php">Philippines (₱)</option><option value="usd">International ($)</option></select></label>`;
 $("cats").innerHTML = Object.entries(DATA).map(([k, [text]], i) =>
@@ -246,4 +246,15 @@ addEventListener("input", e => {
   const row = e.target.nextElementSibling;
   row.querySelectorAll(".item").forEach(c => c.hidden = !c.querySelector("h3").textContent.toLowerCase().includes(word));
   row.scrollLeft = 0;
+});
+const setMenu = open => {
+  document.querySelector("nav").classList.toggle("open", open);
+  $("burger").setAttribute("aria-expanded", open);
+};
+$("burger").onclick = () => setMenu($("burger").getAttribute("aria-expanded") !== "true");
+addEventListener("click", e => {
+  if (!e.target.closest("nav") || e.target.closest("nav a")) setMenu(false);
+});
+addEventListener("keydown", e => {
+  if (e.key === "Escape") setMenu(false);
 });
