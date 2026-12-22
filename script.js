@@ -32,7 +32,7 @@ const DATA = {
     "Snezhnaya": rows("Volkodka Tundra|255;Everfrozen Earth|315;Fellfrost Peak|325;Flamefeather Valley|200;White Birch Snowgrave|225;Novokitezhgrad|345;Wingspan Peak|395")
   }],
   "Material Farming": ["", {
-    "Local specialties": mats(1, "Wolfhook;Valberry;Cecilia;Windwheel Aster;Philanemo Mushroom;Jueyun Chili;Noctilucous Jade;Silk Flower;Glaze Lily;Qingxin;Violetgrass;Sakura Bloom;Naku Weed;Padisarah;Nilotpala Lotus"),
+    "Local specialties": mats(1, "Wolfhook;Valberry;Cecilia;Windwheel Aster;Philanemo Mushroom;Jueyun Chili;Noctilucous Jade;Silk Flower;Glaze Lily;Qingxin;Starconch;Violetgrass;Small Lamp Grass;Calla Lily;Dandelion Seed;Cor Lapis;Onikabuto;Sakura Bloom;Crystal Marrow;Dendrobium;Naku Weed;Sea Ganoderma;Sango Pearl;Amakumo Fruit;Fluorescent Fungus;Rukkhashava Mushrooms;Padisarah;Nilotpala Lotus;Kalpalata Lotus;Henna Berry;Sand Grease Pupa;Mourning Flower;Trishiraite;Scarab;Beryl Conch;Romaritime Flower;Lumidouce Bell;Rainbow Rose;Lumitoile;Lakelight Lily;Subdetection Unit;Spring of the First Dewdrop;Clearwater Jade;Sprayfeather Gill;Brilliant Chrysanthemum;Quenepa Berry;Saurian Claw Succulent;Glowing Hornshroom;Withering Purpurbloom;Skysplit Gembloom;Dracolite;Portable Bearing;Frostlamp Flower;Moonfall Silver;Winter Icelea;Pine Amber;Teardrop of the Moon;Etherwing Moth"),
     "Enemy drops": mats(1, "Slime Condensate;Damaged Mask;Divining Scroll;Treasure Hoarder Insignia;Firm Arrowhead;Recruit’s Insignia"),
     "Ores and wood": mats(1, "Iron Chunk;White Iron Chunk;Crystal Chunk;Birch Wood;Pine Wood"),
     "Boss drops": mats(1, "Hurricane Seed;Lightning Prism;Basalt Pillar;Hoarfrost Core;Everflame Seed"),
@@ -51,7 +51,7 @@ ALL.forEach((s, i) => s.id = i);
 
 const $ = id => document.getElementById(id);
 let cur = "php", cat = "Maintenance", cart = [], timer;
-try { cart = JSON.parse(localStorage.getItem("kuro-cart-6") || "[]").filter(i => ALL[i]); } catch {}
+try { cart = JSON.parse(localStorage.getItem("kuro-cart-7") || "[]").filter(i => ALL[i]); } catch {}
 
 const money = (p, u) => cur === "php" ? "₱" + p : "$" + u;
 const quote = s => (cur === "php" ? s.p : s.u) === null;
@@ -68,14 +68,14 @@ const IMG = [
   "https://images5.alphacoders.com/129/thumb-1920-1292433.jpg"
 ];
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-const ICONS = {"wolfhook":"100021","valberry":"100022","cecilia":"100023","windwheel-aster":"100024","philanemo-mushroom":"100025","jueyun-chili":"100027","noctilucous-jade":"100028","silk-flower":"100029","glaze-lily":"100030","qingxin":"100031","violetgrass":"100034","sakura-bloom":"101202","naku-weed":"101205","padisarah":"101214","nilotpala-lotus":"101215","slime-condensate":"112002","damaged-mask":"112005","divining-scroll":"112008","treasure-hoarder-insignia":"112035","firm-arrowhead":"112011","recruit-s-insignia":"112032","iron-chunk":"101001","white-iron-chunk":"101002","crystal-chunk":"101003","birch-wood":"101301","pine-wood":"101303","hurricane-seed":"113001","lightning-prism":"113002","basalt-pillar":"113009","hoarfrost-core":"113010","everflame-seed":"113011","medaka":"131000","betta":"131007","pufferfish":"131019","lunged-stickleback":"131006"};
+const ICONS = {"wolfhook":"100021","valberry":"100022","cecilia":"100023","windwheel-aster":"100024","philanemo-mushroom":"100025","jueyun-chili":"100027","noctilucous-jade":"100028","silk-flower":"100029","glaze-lily":"100030","qingxin":"100031","violetgrass":"100034","sakura-bloom":"101202","naku-weed":"101205","padisarah":"101214","nilotpala-lotus":"101215","slime-condensate":"112002","damaged-mask":"112005","divining-scroll":"112008","treasure-hoarder-insignia":"112035","firm-arrowhead":"112011","recruit-s-insignia":"112032","iron-chunk":"101001","white-iron-chunk":"101002","crystal-chunk":"101003","birch-wood":"101301","pine-wood":"101303","hurricane-seed":"113001","lightning-prism":"113002","basalt-pillar":"113009","hoarfrost-core":"113010","everflame-seed":"113011","medaka":"131000","betta":"131007","pufferfish":"131019","lunged-stickleback":"131006","starconch":"100033","small-lamp-grass":"100055","calla-lily":"100056","dandelion-seed":"100057","cor-lapis":"100058","onikabuto":"101201","crystal-marrow":"101203","dendrobium":"101204","sea-ganoderma":"101206","sango-pearl":"101207","amakumo-fruit":"101208","fluorescent-fungus":"101209","rukkhashava-mushrooms":"101213","kalpalata-lotus":"101217","henna-berry":"101220","sand-grease-pupa":"101222","mourning-flower":"101223","trishiraite":"101224","scarab":"101225","beryl-conch":"101232","romaritime-flower":"101233","lumidouce-bell":"101235","rainbow-rose":"101236","lumitoile":"101237","lakelight-lily":"101238","subdetection-unit":"101239","spring-of-the-first-dewdrop":"101240","clearwater-jade":"101241","sprayfeather-gill":"101247","brilliant-chrysanthemum":"101248","quenepa-berry":"101249","saurian-claw-succulent":"101250","glowing-hornshroom":"101252","withering-purpurbloom":"101253","skysplit-gembloom":"101254","dracolite":"101255","portable-bearing":"101257","frostlamp-flower":"101261","moonfall-silver":"101263","winter-icelea":"101266","pine-amber":"101269","teardrop-of-the-moon":"101270","etherwing-moth":"101272"};
 const card = s => {
   if (s.cat === "Exploration") return `<div class="card item area"><div class="pic" style="--img:url('${IMG[s.id % IMG.length]}')"></div><h3>${s.n}</h3><b>${price(s)}</b><input type="hidden" value="1"><button class="pill" data-add="${s.id}">Add to cart +</button><details><summary>What’s included?</summary><p>Exploration of this area. Accounts already explored past 80% may be priced differently, so ask Kuro.</p></details></div>`;
   if (s.tier) return `<div class="card item pull"><h3>Pull farming</h3><small>₱25 per pull.</small><input type="number" min="1" max="200" value="1" aria-label="Number of pulls"><input type="range" min="1" max="200" value="1" aria-label="Pull slider"><div>${[-10, -5, -1, 1, 5, 10].map(v => `<button class="pill" data-bump="${v}">${v > 0 ? "+" + v : v}</button>`).join(" ")}</div><b>${pullText(1)}</b><button class="pill" data-add="${s.id}">+ Add</button></div>`;
   const parts = (s.note && s.note.startsWith("Commissions") ? s.note : s.n).split(/, | \+ | and /);
   const inside = s.cat === "Maintenance" && parts.length > 1
     ? `<details><summary>What’s included?</summary><ul>${parts.map(p => `<li>${p}</li>`).join("")}</ul></details>` : "";
-  return `<div class="card item">${s.cat === "Material Farming" ? `<img src="https://keroes.pages.dev/assets/material-icons/UI_ItemIcon_${ICONS[slug(s.n)]}.png" loading="lazy" alt="" onerror="this.onerror=()=>this.remove();this.src='https://enka.network/ui/UI_ItemIcon_${ICONS[slug(s.n)]}.png'">` : ""}<h3>${s.n}</h3><small>${s.note || ""}</small><b>${price(s)}</b><input type="number" min="1" max="${s.cat === "Material Farming" ? 168 : 200}" value="1" aria-label="Quantity of ${s.n}"><button class="pill" data-add="${s.id}">+ Add</button>${inside}</div>`;
+  return `<div class="card item">${s.cat === "Material Farming" ? `<img src="https://keroes.pages.dev/assets/material-icons/UI_ItemIcon_${ICONS[slug(s.n)]}.png" width="64" height="64" loading="lazy" alt="" onerror="this.remove()">` : ""}<h3>${s.n}</h3><small>${s.note || ""}</small><b>${price(s)}${s.cat === "Material Farming" ? " / pc" : ""}</b>${s.cat === "Material Farming" ? "<small>Max 168</small>" : ""}<input type="number" min="1" max="${s.cat === "Material Farming" ? 168 : 200}" value="1" aria-label="Quantity of ${s.n}"><button class="pill" data-add="${s.id}">+ Add</button>${inside}</div>`;
 };
 const found = s => card({ ...s, note: `${s.cat}, ${s.group}${s.note ? ". " + s.note : ""}` });
 
@@ -129,7 +129,7 @@ function renderCart() {
   $("items").innerHTML = cart.length
     ? [...new Set(cart)].map(id => `<div class="card line"><span>${ALL[id].n} × ${count(id)}<small>${ALL[id].cat}, ${ALL[id].group}</small></span><b>${price(ALL[id])}</b><button class="pill" data-del="${id}">Remove</button></div>`).join("") + `<h3>Estimated total: ${total()}</h3>`
     : `<p class="card">Your cart is empty. Pick a service first.</p>`;
-  try { localStorage.setItem("kuro-cart-6", JSON.stringify(cart)); } catch {}
+  try { localStorage.setItem("kuro-cart-7", JSON.stringify(cart)); } catch {}
 }
 
 function toast(msg) {
