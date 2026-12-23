@@ -124,3 +124,4 @@ nav.open>:nth-child(n+12){animation-delay:.15s}
 }
 @keyframes drop{from{opacity:0;transform:translateY(-10px) scale(.96)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.items.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
